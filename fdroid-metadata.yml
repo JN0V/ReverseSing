@@ -7,9 +7,9 @@ Categories:
 License: MIT
 AuthorName: JN0V
 AuthorWebSite: https://github.com/JN0V
-WebSite: https://github.com/JN0V/reversesing
-SourceCode: https://github.com/JN0V/reversesing
-IssueTracker: https://github.com/JN0V/reversesing/issues
+WebSite: https://github.com/JN0V/ReverseSing
+SourceCode: https://github.com/JN0V/ReverseSing
+IssueTracker: https://github.com/JN0V/ReverseSing/issues
 
 AutoName: ReverseSing
 
@@ -35,7 +35,7 @@ Description: |-
   * 100% open source
 
 RepoType: git
-Repo: https://github.com/JN0V/reversesing
+Repo: https://github.com/JN0V/ReverseSing
 
 Builds:
   - versionName: '1.0.0'

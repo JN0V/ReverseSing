@@ -6,8 +6,8 @@ Thank you for your interest in contributing to ReverseSing!
 
 ```bash
 # Clone the repository
-git clone https://github.com/JN0V/reversesing.git
-cd reversesing
+git clone https://github.com/JN0V/ReverseSing.git
+cd ReverseSing
 
 # Install dependencies
 npm install

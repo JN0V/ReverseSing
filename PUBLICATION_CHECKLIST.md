@@ -126,7 +126,7 @@ git push origin main
 
 After pushing tag v1.0.0:
 
-1. Go to: https://github.com/JN0V/reversesing/releases/new
+1. Go to: https://github.com/JN0V/ReverseSing/releases/new
 2. Choose tag: `v1.0.0`
 3. Release title: `🎉 ReverseSing v1.0.0 - Initial Release`
 4. Description: Copy from CHANGELOG.md
@@ -155,7 +155,7 @@ After pushing tag v1.0.0:
 
 ### Push everything to GitHub:
 ```bash
-cd "$HOME/CascadeProjects/reversesing"
+cd "$HOME/CascadeProjects/ReverseSing"
 git push origin main
 git push origin v1.0.0
 ```
@@ -197,8 +197,8 @@ Before submitting to F-Droid, verify:
 
 | Resource | URL |
 |----------|-----|
-| **GitHub Repo** | https://github.com/JN0V/reversesing |
-| **GitHub Releases** | https://github.com/JN0V/reversesing/releases |
+| **GitHub Repo** | https://github.com/JN0V/ReverseSing |
+| **GitHub Releases** | https://github.com/JN0V/ReverseSing/releases |
 | **F-Droid RFP** | https://gitlab.com/fdroid/rfp/-/issues |
 | **F-Droid Data** | https://gitlab.com/fdroid/fdroiddata |
 
@@ -227,7 +227,7 @@ Before submitting to F-Droid, verify:
      alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.jn0v.reversesing)
 
 ### GitHub Releases
-[Download APK](https://github.com/JN0V/reversesing/releases/latest)
+[Download APK](https://github.com/JN0V/ReverseSing/releases/latest)
 ```
 
 ### Promote:

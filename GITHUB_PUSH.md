@@ -55,7 +55,7 @@ Date:   Fri Oct 24 12:55:24 2025 +0200
 ### Step 1: Create Repository on GitHub
 
 1. Go to https://github.com/new
-2. **Repository name**: `reversesing`
+2. **Repository name**: `ReverseSing`
 3. **Description**: "🎙️ Record your voice and play it backwards - Web & Android app"
 4. **Visibility**: Public (or Private)
 5. **DO NOT** initialize with README, .gitignore, or license (we already have them)
@@ -68,10 +68,10 @@ Date:   Fri Oct 24 12:55:24 2025 +0200
 GitHub will show you commands. Use these:
 
 ```bash
-cd "$HOME/CascadeProjects/reversesing"
+cd "$HOME/CascadeProjects/ReverseSing"
 
 # Add GitHub as remote
-git remote add origin https://github.com/JN0V/reversesing.git
+git remote add origin https://github.com/JN0V/ReverseSing.git
 
 # Rename branch to main (optional, GitHub's default)
 git branch -M main
@@ -82,7 +82,7 @@ git push -u origin main
 
 **Alternative** (if keeping master branch):
 ```bash
-git remote add origin https://github.com/JN0V/reversesing.git
+git remote add origin https://github.com/JN0V/ReverseSing.git
 git push -u origin master
 ```
 
@@ -91,7 +91,7 @@ git push -u origin master
 ### Step 3: Verify on GitHub
 
 After pushing, go to:
-https://github.com/JN0V/reversesing
+https://github.com/JN0V/ReverseSing
 
 You should see:
 - ✅ All 16 files
@@ -121,7 +121,7 @@ On GitHub repository page:
 
 4. Set website (if deployed):
    - Leave empty for now
-   - Or add: `https://jn0v.github.io/reversesing`
+   - Or add: `https://jn0v.github.io/ReverseSing`
 
 ---
 
@@ -166,7 +166,7 @@ When you push, GitHub will ask for credentials:
 
 ```bash
 # If you have SSH key set up
-git remote set-url origin git@github.com:JN0V/reversesing.git
+git remote set-url origin git@github.com:JN0V/ReverseSing.git
 git push -u origin main
 ```
 
@@ -206,7 +206,7 @@ Expected statistics:
 ### Error: Remote already exists
 ```bash
 git remote remove origin
-git remote add origin https://github.com/JN0V/reversesing.git
+git remote add origin https://github.com/JN0V/ReverseSing.git
 ```
 
 ### Error: Authentication failed
@@ -233,18 +233,18 @@ git push -u origin main
 **Ready to push**: ✅ YES
 
 **Repository URL** (after creation):
-`https://github.com/JN0V/reversesing`
+`https://github.com/JN0V/ReverseSing`
 
 ---
 
 ## 🎉 Final Commands Recap
 
 ```bash
-# On GitHub: Create repository 'reversesing' (DO NOT initialize)
+# On GitHub: Create repository 'ReverseSing' (DO NOT initialize)
 
 # Then run:
-cd "$HOME/CascadeProjects/reversesing"
-git remote add origin https://github.com/JN0V/reversesing.git
+cd "$HOME/CascadeProjects/ReverseSing"
+git remote add origin https://github.com/JN0V/ReverseSing.git
 git branch -M main
 git push -u origin main
 

@@ -34,11 +34,11 @@ AuthorWebSite: https://github.com/JN0V
 
 # A URL for the project's website, and to the source code repository to visit
 # using a web browser. WebSite is optional.
-WebSite: https://github.com/JN0V/reversesing
-SourceCode: https://github.com/JN0V/reversesing
+WebSite: https://github.com/JN0V/ReverseSing
+SourceCode: https://github.com/JN0V/ReverseSing
 
 # A link to the issue tracker where bugs are reported
-IssueTracker: https://github.com/JN0V/reversesing/issues
+IssueTracker: https://github.com/JN0V/ReverseSing/issues
 
 # If available, you can also provide links/IDs for donations.
 Donate: 
@@ -53,7 +53,7 @@ AutoName: ReverseSing
 RepoType: git
 
 # source code repo URL (HTTPS required)
-Repo: https://github.com/JN0V/reversesing
+Repo: https://github.com/JN0V/ReverseSing
 ```
 
 ---
@@ -107,7 +107,7 @@ Perfect for entertainment, creative audio projects, learning pronunciation, or e
 
 The app includes complete Fastlane metadata with screenshots in English and French.
 
-Build notes: The android/ folder is regenerated via Capacitor during F-Droid build. A prebuild step ensures the optional microphone hardware feature is declared in AndroidManifest.xml.
+Build notes: The android/ folder is committed in the upstream repository. The F-Droid build can run Gradle directly from the `android/` subdir. A prebuild step ensures the optional microphone hardware feature is declared in AndroidManifest.xml.
 
 ---
 
@@ -122,9 +122,7 @@ Builds:
     gradle:
       - yes
     prebuild:
-      - npm install
-      - npx cap sync android
-      - bash -lc "MANIFEST=android/app/src/main/AndroidManifest.xml; if ! grep -q 'android.hardware.microphone' \"\$MANIFEST\"; then sed -i '/MODIFY_AUDIO_SETTINGS/a\\    <uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />' \"\$MANIFEST\"; fi"
+      - bash -lc "MANIFEST=app/src/main/AndroidManifest.xml; if [ -f \"$MANIFEST\" ] && ! grep -q 'android.hardware.microphone' \"$MANIFEST\"; then sed -i '/MODIFY_AUDIO_SETTINGS/a\\    <uses-feature android:name=\\\"android.hardware.microphone\\\" android:required=\\\"false\\\" />' \"$MANIFEST\"; fi"
 ```
 
 Repository is clean and ready for F-Droid build. Tagged release v1.0.0 is available. Complete metadata (fastlane format) with screenshots is included in the repository under `metadata/en-US/` and `metadata/fr-FR/`.

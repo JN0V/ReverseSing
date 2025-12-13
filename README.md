@@ -24,8 +24,8 @@ A fun and simple web application that lets you record audio using your microphon
 
 ```bash
 # Clone the repository
-git clone https://github.com/JN0V/reversesing.git
-cd reversesing
+git clone https://github.com/JN0V/ReverseSing.git
+cd ReverseSing
 
 # Serve the app (any HTTP server works)
 cd www
@@ -120,7 +120,7 @@ To add a new language, edit `www/i18n.js` and add your translations.
 ## 📂 Project Structure
 
 ```
-reversesing/
+ReverseSing/
 ├── www/                    # Web app source files
 │   ├── index.html         # Main HTML file
 │   ├── style.css          # Styles with responsive design

@@ -70,7 +70,7 @@ Add to README.md:
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.jn0v.reversesing)
 
 ### APK Direct Download
-Download from [Releases](https://github.com/JN0V/reversesing/releases)
+Download from [Releases](https://github.com/JN0V/ReverseSing/releases)
 ```
 
 ### Step 3: Add Fastlane Metadata (F-Droid Format)
@@ -233,8 +233,8 @@ metadata/fr-FR/phoneScreenshots/
 **Package**: com.jn0v.reversesing
 **Description**: Record your voice and play it backwards
 **License**: MIT
-**Source Code**: https://github.com/JN0V/reversesing
-**Issue Tracker**: https://github.com/JN0V/reversesing/issues
+**Source Code**: https://github.com/JN0V/ReverseSing
+**Issue Tracker**: https://github.com/JN0V/ReverseSing/issues
 **Website**: (optional)
 
 ### Why this app should be added
@@ -277,8 +277,8 @@ Categories:
 License: MIT
 AuthorName: JN0V
 AuthorEmail: jn0v@reversesing.app
-SourceCode: https://github.com/JN0V/reversesing
-IssueTracker: https://github.com/JN0V/reversesing/issues
+SourceCode: https://github.com/JN0V/ReverseSing
+IssueTracker: https://github.com/JN0V/ReverseSing/issues
 
 AutoName: ReverseSing
 Description: |-
@@ -295,7 +295,7 @@ Description: |-
   Perfect for entertainment and creative audio projects.
 
 RepoType: git
-Repo: https://github.com/JN0V/reversesing
+Repo: https://github.com/JN0V/ReverseSing
 
 Builds:
   - versionName: '1.0.0'
