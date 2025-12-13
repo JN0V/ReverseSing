@@ -4,11 +4,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Android - regenerate via Capacitor (Option A)
-android/
-# Keystore and signing (in case android/ is temporarily tracked)
+# Android
+# Keystore and signing
 android/app/*.jks
-android/gradle.properties
 
 # Capacitor
 .capacitor/

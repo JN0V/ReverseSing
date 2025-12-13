@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ReverseSing</string>
+    <string name="title_activity_main">ReverseSing</string>
+    <string name="package_name">com.jn0v.reversesing</string>
+    <string name="custom_url_scheme">com.jn0v.reversesing</string>
+</resources>

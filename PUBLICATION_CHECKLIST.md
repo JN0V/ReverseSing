@@ -155,7 +155,7 @@ After pushing tag v1.0.0:
 
 ### Push everything to GitHub:
 ```bash
-cd /home/seb/CascadeProjects/reversesing
+cd "$HOME/CascadeProjects/reversesing"
 git push origin main
 git push origin v1.0.0
 ```

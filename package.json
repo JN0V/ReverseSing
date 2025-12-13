@@ -5,7 +5,10 @@
   "main": "index.html",
   "scripts": {
     "build": "echo 'No build needed'",
-    "start": "python3 -m http.server 8000"
+    "start": "python3 -m http.server 8000",
+    "cap:add:android": "./node_modules/.bin/cap add android",
+    "cap:sync:android": "./node_modules/.bin/cap sync android",
+    "sync": "npm run cap:sync:android"
   },
   "keywords": [
     "audio",
@@ -16,9 +19,9 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@capacitor/android": "^7.4.4",
-    "@capacitor/cli": "^7.4.4",
-    "@capacitor/core": "^7.4.4",
-    "@capacitor/filesystem": "^7.1.4"
+    "@capacitor/android": "7.4.4",
+    "@capacitor/cli": "7.4.4",
+    "@capacitor/core": "7.4.4",
+    "@capacitor/filesystem": "7.1.4"
   }
 }

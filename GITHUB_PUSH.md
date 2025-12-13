@@ -68,7 +68,7 @@ Date:   Fri Oct 24 12:55:24 2025 +0200
 GitHub will show you commands. Use these:
 
 ```bash
-cd /home/seb/CascadeProjects/reversesing
+cd "$HOME/CascadeProjects/reversesing"
 
 # Add GitHub as remote
 git remote add origin https://github.com/JN0V/reversesing.git
@@ -243,7 +243,7 @@ git push -u origin main
 # On GitHub: Create repository 'reversesing' (DO NOT initialize)
 
 # Then run:
-cd /home/seb/CascadeProjects/reversesing
+cd "$HOME/CascadeProjects/reversesing"
 git remote add origin https://github.com/JN0V/reversesing.git
 git branch -M main
 git push -u origin main
