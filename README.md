@@ -40,7 +40,7 @@ open http://localhost:8000
 
 #### Prerequisites
 - Node.js 20+
-- Java JDK 21
+- Java JDK 17
 - Android Studio or Android SDK
 
 #### Build Instructions
@@ -99,7 +99,8 @@ To generate a signed release APK for distribution:
 The Android app requires the following permissions:
 - `RECORD_AUDIO` - To record audio from the microphone
 - `MODIFY_AUDIO_SETTINGS` - To adjust audio settings
-- `INTERNET` - For web content loading
+
+No internet permission is required.
 
 ### Permission prompt behavior
 
