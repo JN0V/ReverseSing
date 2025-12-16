@@ -51,7 +51,7 @@ function selectRecording(index) {
     state.currentPositionSeconds = 0;
     state.playbackMode = null;
 
-    dom.currentRecordingName.textContent = `Playing: ${recording.name}`;
+    dom.currentRecordingName.textContent = `${window.t('current_recording')} ${recording.name}`;
     dom.playerSection.style.display = 'block';
 
     try {

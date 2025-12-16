@@ -38,3 +38,9 @@ tmp/
 
 # Android SDK
 local.properties
+
+dist/
+build/
+.gradle/
+android/.gradle/
+android/**/build/

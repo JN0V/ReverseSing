@@ -206,6 +206,14 @@ h2 {
     background: #455A64;
 }
 
+.btn-export {
+    background: #00BCD4;
+}
+
+.btn-export:hover:not(:disabled) {
+    background: #0097A7;
+}
+
 .timer {
     font-size: 2rem;
     font-weight: bold;

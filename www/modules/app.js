@@ -4,6 +4,39 @@ import { startRecording, stopRecording } from './recording.js';
 import { playNormal, playReverse, stopAudio } from './playback.js';
 import { attachWaveformInteractionListeners } from './waveformInteraction.js';
 import { loadSavedRecordings, updateRecordingsList, selectRecording, deleteRecording } from './recordings.js';
+import { exportSelectedRecording } from './export.js';
+
+function setStatusMessage(message, isError = false) {
+    if (!dom.statusDiv) return;
+
+    dom.statusDiv.textContent = message;
+    if (isError) {
+        dom.statusDiv.classList.add('recording');
+    } else {
+        dom.statusDiv.classList.remove('recording');
+    }
+}
+
+async function onExportClick() {
+    try {
+        const result = await exportSelectedRecording();
+        setStatusMessage(`${window.t('export_success')}: ${result.filename}`);
+    } catch (err) {
+        if (err && err.code === 'NO_SELECTION') {
+            setStatusMessage(window.t('export_no_selection'), true);
+            return;
+        }
+
+        const message = String(err?.message ?? '').toLowerCase();
+        if (message.includes('cancel') || message.includes('canceled') || message.includes('denied')) {
+            setStatusMessage(window.t('export_cancelled'), true);
+            return;
+        }
+
+        setStatusMessage(window.t('export_error'), true);
+        console.error('[Export] Failed:', err);
+    }
+}
 
 function initApp() {
     dom.recordBtn.addEventListener('click', startRecording);
@@ -11,6 +44,10 @@ function initApp() {
     dom.playNormalBtn.addEventListener('click', playNormal);
     dom.playReverseBtn.addEventListener('click', playReverse);
     dom.stopPlayBtn.addEventListener('click', stopAudio);
+
+    if (dom.exportBtn) {
+        dom.exportBtn.addEventListener('click', onExportClick);
+    }
 
     attachWaveformInteractionListeners();
 

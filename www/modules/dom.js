@@ -14,6 +14,7 @@ const recordingsSection = document.getElementById('recordings-section');
 const recordingsList = document.getElementById('recordings-list');
 const recordingCount = document.getElementById('recording-count');
 const currentRecordingName = document.getElementById('current-recording-name');
+const exportBtn = document.getElementById('export-btn');
 
 canvas.style.touchAction = 'none';
 
@@ -33,5 +34,6 @@ export const dom = {
     recordingsSection,
     recordingsList,
     recordingCount,
-    currentRecordingName
+    currentRecordingName,
+    exportBtn
 };
