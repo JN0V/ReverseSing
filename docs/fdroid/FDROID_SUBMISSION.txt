@@ -1,0 +1,71 @@
+### Application
+
+**Name**: ReverseSing
+**Package**: com.jn0v.reversesing
+**Description**: Record your voice and play it backwards
+**License**: MIT
+**Source Code**: https://github.com/JN0V/reversesing
+**Issue Tracker**: https://github.com/JN0V/reversesing/issues
+
+### Why this app should be added
+
+ReverseSing is a unique, simple, and privacy-respecting audio recording app that allows users to play their recordings in reverse. 
+
+**Key Features:**
+- 🎙️ One-tap audio recording
+- ▶️◀️ Play recordings forward or backwards
+- 💾 Automatic persistent storage
+- 🌍 Bilingual interface (English/French)
+- 🎨 Beautiful modern UI with waveform visualization
+- 🔊 Volume control
+
+**Why F-Droid Users Will Love It:**
+- ✅ 100% open source (MIT License)
+- ✅ No ads, no tracking, no analytics
+- ✅ No proprietary dependencies
+- ✅ Uses only standard Android permissions (RECORD_AUDIO)
+- ✅ Built with Capacitor (open source framework)
+- ✅ Small size (~4 MB)
+- ✅ Fully functional offline
+- ✅ Privacy-first: all data stored locally
+
+**Perfect For:**
+- Entertainment and fun audio effects
+- Learning pronunciation backwards
+- Creative audio projects
+- Voice experimentation
+
+### Additional Information
+
+**App Category**: Multimedia
+**Anti-Features**: None
+**Build System**: Gradle + Capacitor
+**Minimum SDK**: 22 (Android 5.1)
+**Target SDK**: 34 (Android 14)
+**Website**: https://github.com/JN0V/reversesing
+**Changelog**: https://github.com/JN0V/reversesing/blob/main/CHANGELOG.md
+
+**F-Droid Metadata**:
+- Complete fastlane metadata included (EN + FR)
+- Screenshots included (4 per language)
+- Build metadata template provided in fdroid-metadata.yml
+
+**Repository Status**:
+- ✅ Public GitHub repository
+- ✅ Tagged release v1.0.0
+- ✅ Clean build verified
+- ✅ No proprietary code
+- ✅ All dependencies open source
+
+**Build Command**:
+```
+prebuild:
+  - npm install
+  - npx cap sync android
+gradle:
+  - yes
+```
+
+This app fills a unique niche in F-Droid's catalog - there are no other apps focused specifically on reverse audio playback. It's simple, fun, privacy-respecting, and built with modern web technologies wrapped in Capacitor.
+
+Thank you for considering ReverseSing for F-Droid!
