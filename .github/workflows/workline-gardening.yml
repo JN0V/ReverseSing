@@ -273,8 +273,9 @@ jobs:
           get "https://github.com/JN0V/workline/releases/download/$WORKLINE_VERSION" workline_linux_amd64.tar.gz checksums.txt workline
           echo "$bin" >> "$GITHUB_PATH"
           "$bin/workline" version
-      # Your test runner here, as the test-command needs it (gotestsum,
-      # pytest, jest-junit…).
+      # What the test-command needs.
+      - name: The project's setup steps
+        uses: ./.github/actions/workline-setup
       - name: The history, from the last measure's artifact
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

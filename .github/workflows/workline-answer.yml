@@ -54,8 +54,6 @@ jobs:
       - name: Claude, when the repository gives its token
         if: env.HAS_CLAUDE == 'true'
         run: npm install -g @anthropic-ai/claude-code
-      # Your test runner here: the tester proves a rewrite red on the base
-      # with the project's `test-command`.
       # The Draft's branch and the head the answer reads: its open pull
       # request's tip now, never the objection run's head_sha, which a
       # re-run or a push since leaves behind. Its state, the tip
@@ -84,6 +82,11 @@ jobs:
           esac
           echo "head=${got#* }" >> "$GITHUB_OUTPUT"
           echo "state=${said#due }" >> "$GITHUB_OUTPUT"
+      # The tester proves a rewrite red on the base with the project's
+      # `test-command`: what it needs, from the default branch.
+      - name: The project's setup steps
+        if: steps.head.outputs.head != ''
+        uses: ./.github/actions/workline-setup
       - name: The answer (proposed only)
         id: answer
         if: steps.head.outputs.head != ''
