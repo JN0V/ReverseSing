@@ -1,3 +1,7 @@
+<!-- workline
+sources: [fdroid-metadata.yml, docs/fdroid/FDROID_SUBMISSION.txt, android/variables.gradle, android/app/src/main/AndroidManifest.xml, LICENSE]
+checked: 0747261
+-->
 # 🚀 Submit to F-Droid NOW!
 
 **Date**: 2025-10-24 14:10 UTC+02  

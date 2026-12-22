@@ -1,0 +1,28 @@
+# workline on ReverseSing: what the line does here. Every key:
+# https://github.com/JN0V/workline/blob/v1.0.0-rc.5/docs/config.md
+forge: github
+# How far the roles go alone. The merge keeps its own key, unset here: a
+# person merges every pull request (F-Droid builds from tags, nothing is
+# published from main).
+autonomy: normal
+routing:
+  events:
+    # An issue's state label wakes its role: refine the product owner,
+    # needs-tests the tester, ready the developer.
+    issue: [product-owner, tester, developer]
+    pre-push: [committer, documentalist]
+    merge-request: [committer, documentalist, reviewer]
+roles:
+  documentalist:
+    settings:
+      # The hand-kept docs: README, CONTRIBUTING, SIGNING_RELEASE and the
+      # F-Droid notes. CHANGELOG.md is a record; specs/ and .specify/ are
+      # the specs: none of them follows the code.
+      docs: ["docs/**", README.md, CONTRIBUTING.md, SIGNING_RELEASE.md]
+      # The code the docs describe: a file added there under no doc's
+      # sources is reported.
+      documented: ["www/**", "capacitor.config.json", "package.json", "fdroid-metadata.yml"]
+# The language packs every role reads, detected by `workline init`: https://github.com/JN0V/workline/blob/v1.0.0-rc.5/docs/packs.md
+packs:
+  - js-jest
+  - kotlin-gradle
