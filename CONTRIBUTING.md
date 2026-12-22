@@ -1,3 +1,7 @@
+<!-- workline
+sources: [package.json, capacitor.config.json, www/i18n.js, www/storage.js, www/index.html]
+checked: 56a7e32
+-->
 # Contributing to ReverseSing
 
 Thank you for your interest in contributing to ReverseSing!

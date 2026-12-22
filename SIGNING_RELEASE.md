@@ -1,3 +1,7 @@
+<!-- workline
+sources: [android/app/build.gradle, android/gradle.properties, .gitignore]
+checked: ffbc88d
+-->
 # 🔐 Signing Release APK - ReverseSing
 
 This guide helps you build and sign a release APK for uploading to GitHub Releases or sharing with testers.

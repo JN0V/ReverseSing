@@ -1,3 +1,7 @@
+<!-- workline
+sources: [docs/fdroid/FDROID_SUBMISSION.txt, docs/fdroid/FDROID_SUBMIT_NOW.md, fdroid-metadata.yml, SIGNING_RELEASE.md]
+checked: 0747261
+-->
 # F-Droid submission material
 
 Working notes kept for whenever the F-Droid submission is picked up again.

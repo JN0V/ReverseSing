@@ -1,3 +1,7 @@
+<!-- workline
+sources: [package.json, capacitor.config.json, android/app/src/main/AndroidManifest.xml, android/app/build.gradle, www/i18n.js, SIGNING_RELEASE.md]
+checked: e003e93
+-->
 # 🎙️ ReverseSing
 
 **Record your voice and play it forward or backwards!**
