@@ -44,3 +44,6 @@ build/
 .gradle/
 android/.gradle/
 android/**/build/
+
+# The tests' JUnit report
+junit.xml
