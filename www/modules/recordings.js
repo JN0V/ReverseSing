@@ -184,8 +184,10 @@ async function loadSavedRecordings() {
 
                 state.recordings.push(recording);
 
-                if (meta.id >= state.recordingCounter) {
-                    state.recordingCounter = meta.id + 1;
+                // The counter holds the highest id in use: addRecordingFromBlob
+                // increments it before naming the next recording.
+                if (meta.id > state.recordingCounter) {
+                    state.recordingCounter = meta.id;
                 }
             } catch (error) {
                 console.error(`Error loading recording ${meta.id}:`, error);
