@@ -30,7 +30,7 @@ async function startRecording() {
         state.isRecording = true;
         state.recordingStartTime = Date.now();
 
-        dom.statusDiv.textContent = 'Recording in progress...';
+        dom.statusDiv.textContent = window.t('status_recording');
         dom.statusDiv.classList.add('recording');
         dom.recordBtn.disabled = true;
         dom.stopRecordBtn.disabled = false;
@@ -39,7 +39,7 @@ async function startRecording() {
 
     } catch (error) {
         console.error('Microphone access error:', error);
-        dom.statusDiv.textContent = 'Error: Unable to access microphone';
+        dom.statusDiv.textContent = window.t('status_error');
     }
 }
 
@@ -50,7 +50,7 @@ function stopRecording() {
 
         clearInterval(state.timerInterval);
 
-        dom.statusDiv.textContent = 'Recording stopped!';
+        dom.statusDiv.textContent = window.t('status_finished');
         dom.statusDiv.classList.remove('recording');
         dom.recordBtn.disabled = false;
         dom.stopRecordBtn.disabled = true;
