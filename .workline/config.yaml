@@ -13,6 +13,11 @@ routing:
     pre-push: [committer, documentalist]
     merge-request: [committer, documentalist, reviewer]
 roles:
+  tester:
+    settings:
+      # The tests in test/, run by Node's own runner: nothing to install.
+      # They import www/ as it is; test/helpers/ stands in for the browser.
+      test-command: 'node --test --test-reporter=junit --test-reporter-destination={report} "test/**/*.test.js"'
   documentalist:
     settings:
       # The hand-kept docs: README, CONTRIBUTING, SIGNING_RELEASE and the
