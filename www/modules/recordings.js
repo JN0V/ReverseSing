@@ -101,10 +101,42 @@ function deleteRecordingInMemory(index) {
     }
 }
 
+// The list to save: every recording already saved, whether this opening
+// loaded it or not (still loading, or unreadable), with the loaded ones as
+// they are in memory, then the ones not saved yet. `removedId` is left out.
+function metadataToSave(removedId = null) {
+    const inMemory = new Map(state.recordings.map(r => [r.id, r]));
+    const list = [];
+    const listed = new Set();
+    for (const meta of window.storage.loadMetadata()) {
+        if (meta.id === removedId || listed.has(meta.id)) continue;
+        list.push(inMemory.get(meta.id) || meta);
+        listed.add(meta.id);
+    }
+    for (const recording of state.recordings) {
+        if (recording.id === removedId || listed.has(recording.id)) continue;
+        list.push(recording);
+        listed.add(recording.id);
+    }
+    return list;
+}
+
+// The highest id in use, counting the saved recordings not loaded.
+function highestIdInUse() {
+    let highest = state.recordingCounter;
+    for (const meta of window.storage.loadMetadata()) {
+        if (meta.id > highest) highest = meta.id;
+    }
+    for (const recording of state.recordings) {
+        if (recording.id > highest) highest = recording.id;
+    }
+    return highest;
+}
+
 async function saveRecording(recording, audioBlob) {
     try {
         await window.storage.saveAudio(recording.id, audioBlob);
-        await window.storage.saveMetadata(state.recordings);
+        await window.storage.saveMetadata(metadataToSave());
         console.log(`Recording ${recording.id} saved successfully`);
     } catch (error) {
         console.error('Error saving recording:', error);
@@ -118,7 +150,7 @@ async function deleteRecording(index) {
 
     await window.storage.deleteAudio(recording.id);
     deleteRecordingInMemory(index);
-    await window.storage.saveMetadata(state.recordings);
+    await window.storage.saveMetadata(metadataToSave(recording.id));
 }
 
 async function addRecordingFromBlob(audioBlob) {
@@ -129,7 +161,7 @@ async function addRecordingFromBlob(audioBlob) {
 
     const duration = buffer.duration;
 
-    state.recordingCounter++;
+    state.recordingCounter = highestIdInUse() + 1;
     const recording = {
         id: state.recordingCounter,
         name: `Recording ${state.recordingCounter}`,
