@@ -119,7 +119,11 @@ function startPlayback(mode, startPositionSeconds) {
 function playNormal() {
     if (!state.audioBuffer) return;
 
-    startPlayback('normal', state.currentPositionSeconds);
+    // A playhead at (or past) the end has nothing left to play forwards:
+    // start again from the take's start, as Play Backwards does from the end.
+    const durationSeconds = getDurationSeconds();
+    const startSeconds = state.currentPositionSeconds >= durationSeconds ? 0 : state.currentPositionSeconds;
+    startPlayback('normal', startSeconds);
 }
 
 // Play audio in reverse
