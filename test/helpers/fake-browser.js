@@ -43,8 +43,35 @@ const silence = () => ({
     getChannelData: () => new Float32Array(8),
 });
 
+// A sound source that plays nothing: it keeps the arguments of each
+// start(when, offset), so a test reads where the app asked it to start.
+// Its end is fired by the test, calling onended as the browser would.
+function fakeBufferSource() {
+    return {
+        buffer: null,
+        onended: null,
+        started: [],
+        stopped: false,
+        start(...args) { this.started.push(args); },
+        stop() { this.stopped = true; },
+        connect() {},
+        disconnect() {},
+    };
+}
+
 class FakeAudioContext {
     currentTime = 0;
+    destination = {};
+    // Every source the app created, oldest first.
+    sources = [];
+    createBufferSource() {
+        const source = fakeBufferSource();
+        this.sources.push(source);
+        return source;
+    }
+    createGain() {
+        return { gain: { value: 1 }, connect() {}, disconnect() {} };
+    }
     async decodeAudioData() { return silence(); }
     createBuffer() { return silence(); }
 }
@@ -80,6 +107,11 @@ export function installFakeBrowser({ language = 'en', microphone = 'granted' } =
         querySelectorAll: () => [],
         addEventListener() {},
     };
+    // The volume slider, at its full value as index.html sets it.
+    globalThis.document.getElementById('volume').value = 100;
+    // Animation frames are asked for and never run: no screen to draw on.
+    globalThis.requestAnimationFrame = () => 1;
+    globalThis.cancelAnimationFrame = () => {};
     globalThis.localStorage = {
         getItem: key => (stored.has(key) ? stored.get(key) : null),
         setItem: (key, value) => { stored.set(key, String(value)); },
