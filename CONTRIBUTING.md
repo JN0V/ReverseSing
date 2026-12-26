@@ -1,6 +1,7 @@
 <!-- workline
 sources: [package.json, capacitor.config.json, www/i18n.js, www/storage.js, www/index.html]
 checked: 56a7e32
+judged: 98a0bfd
 -->
 # Contributing to ReverseSing
 
@@ -34,6 +35,7 @@ cd android
   - `index.html` - Main HTML file
   - `style.css` - Styles with responsive design
   - `script.js` - Application logic
+  - `modules/` - JavaScript modules loaded by `script.js` (an ES module)
   - `i18n.js` - Internationalization system
   - `storage.js` - Persistent storage module
 - `capacitor.config.json` - Capacitor configuration
