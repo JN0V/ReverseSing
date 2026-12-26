@@ -1,6 +1,7 @@
 <!-- workline
 sources: [package.json, capacitor.config.json, android/app/src/main/AndroidManifest.xml, android/app/build.gradle, www/i18n.js, SIGNING_RELEASE.md]
 checked: e003e93
+reader: b312a6ddbbb2
 -->
 # 🎙️ ReverseSing
 
@@ -83,7 +84,7 @@ To generate a signed release APK for distribution:
    REVERSESING_KEY_ALIAS=reversesing
    REVERSESING_KEY_PASSWORD=your_key_password
    ```
-4. Configure signing in `android/app/build.gradle` (see SIGNING_RELEASE.md).
+4. Configure signing in `android/app/build.gradle` (see [SIGNING_RELEASE.md](SIGNING_RELEASE.md)).
 5. Build release:
    ```bash
    cd android
