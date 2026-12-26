@@ -72,19 +72,21 @@ cd android
 
 To generate a signed release APK for distribution:
 
-1. Create a keystore (one-time):
+1. Create a keystore (one-time), outside the clone:
    ```bash
-   keytool -genkeypair -v -keystore reversesing-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias reversesing
+   mkdir -p ~/keystores
+   keytool -genkeypair -v -keystore ~/keystores/reversesing-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias reversesing
    ```
-2. Place the keystore at `android/app/reversesing-release.jks` (not committed).
-3. Create `android/gradle.properties` (not committed) with:
+2. Keep the keystore in `~/keystores/`, outside the repository, where no git command can reach it.
+3. Put the four signing properties in `~/.gradle/gradle.properties` (Gradle's own file for your user, outside every repository), never in `android/gradle.properties`, which git tracks. `REVERSESING_STORE_FILE` is the full path (Gradle does not expand `~`), for example:
    ```
-   REVERSESING_STORE_FILE=app/reversesing-release.jks
+   REVERSESING_STORE_FILE=/home/you/keystores/reversesing-release.jks
    REVERSESING_STORE_PASSWORD=your_store_password
    REVERSESING_KEY_ALIAS=reversesing
    REVERSESING_KEY_PASSWORD=your_key_password
    ```
-4. Configure signing in `android/app/build.gradle` (see [SIGNING_RELEASE.md](SIGNING_RELEASE.md)).
+   On CI, give them as the environment variables `ORG_GRADLE_PROJECT_REVERSESING_STORE_FILE`, `…_STORE_PASSWORD`, `…_KEY_ALIAS` and `…_KEY_PASSWORD` instead.
+4. Configure signing in `android/app/build.gradle` with the guarded block of [SIGNING_RELEASE.md](SIGNING_RELEASE.md), step 3: without the four properties, every build still works and the release build gives `app-release-unsigned.apk`. If you followed an older version of this guide, see its section "If you followed the old guide".
 5. Build release:
    ```bash
    cd android
