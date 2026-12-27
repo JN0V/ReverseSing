@@ -112,6 +112,9 @@ export function installFakeBrowser({ language = 'en', microphone = 'granted' } =
     // Animation frames are asked for and never run: no screen to draw on.
     globalThis.requestAnimationFrame = () => 1;
     globalThis.cancelAnimationFrame = () => {};
+    // The browser's question box, answered OK as a person who means it would.
+    // A test that wants another answer replaces it after this call.
+    globalThis.confirm = () => true;
     globalThis.localStorage = {
         getItem: key => (stored.has(key) ? stored.get(key) : null),
         setItem: (key, value) => { stored.set(key, String(value)); },
