@@ -148,6 +148,9 @@ async function deleteRecording(index) {
 
     const recording = state.recordings[index];
 
+    // Ask first: nothing is touched before the answer.
+    if (!window.confirm(`${window.t('confirm_delete')}\n${recording.name}`)) return;
+
     await window.storage.deleteAudio(recording.id);
     deleteRecordingInMemory(index);
     await window.storage.saveMetadata(metadataToSave(recording.id));
