@@ -3,6 +3,7 @@ sources: [package.json, capacitor.config.json, android/app/src/main/AndroidManif
 checked: e003e93
 judged: 04fcb2e
 reader: b312a6ddbbb2
+weighed: be2a4832a775
 -->
 # 🎙️ ReverseSing
 
