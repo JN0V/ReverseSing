@@ -1,6 +1,7 @@
 <!-- workline
 sources: [fdroid-metadata.yml, docs/fdroid/FDROID_SUBMISSION.txt, android/variables.gradle, android/app/src/main/AndroidManifest.xml, LICENSE]
 checked: 0747261
+weighed: 5506a13f26a9
 -->
 # 🚀 Submit to F-Droid NOW!
 
