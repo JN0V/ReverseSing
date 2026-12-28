@@ -1,6 +1,7 @@
 <!-- workline
 sources: [android/app/build.gradle, android/gradle.properties, .gitignore]
-checked: ffbc88d
+checked: 04fcb2e
+verified: agent:documentalist
 -->
 # 🔐 Signing Release APK - ReverseSing
 

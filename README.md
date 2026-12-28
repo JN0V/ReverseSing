@@ -1,6 +1,7 @@
 <!-- workline
 sources: [package.json, capacitor.config.json, android/app/src/main/AndroidManifest.xml, android/app/build.gradle, www/i18n.js, SIGNING_RELEASE.md]
 checked: e003e93
+judged: 04fcb2e
 reader: b312a6ddbbb2
 -->
 # 🎙️ ReverseSing
@@ -18,6 +19,7 @@ A fun and simple web application that lets you record audio using your microphon
 - ▶️ **Normal Playback** - Listen to your recordings as recorded
 - ◀️ **Reverse Playback** - Play audio backwards for fun effects
 - 🔊 **Volume Control** - Adjustable playback volume
+- ⬇️ **Export** - Export a recording to an audio file
 - 📊 **Waveform Visualization** - See your audio as a waveform
 - 🗑️ **Delete Recordings** - Remove recordings you don't need
 - 🌍 **Multilingual** - Available in English and French
