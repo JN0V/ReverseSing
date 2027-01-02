@@ -1,0 +1,32 @@
+# The files that define oversight and authority: a pull request changing
+# one waits for the owner's label workline:accepted, and workline's
+# developer changes none of them. Every other file takes the line's normal
+# path. GitHub's required code-owner review stays off: an author cannot
+# approve their own pull request.
+
+# This list.
+/CODEOWNERS @JN0V
+
+# What runs the checks and holds the App's key.
+/.github/ @JN0V
+
+# workline's config: routing, gates, each role's settings.
+/.workline/ @JN0V
+
+# What steers agents, once there is one.
+/AGENTS.md @JN0V
+/CLAUDE.md @JN0V
+
+# The Gradle that every Android build downloads and runs.
+/android/gradle/wrapper/ @JN0V
+/android/gradlew @JN0V
+/android/gradlew.bat @JN0V
+
+# The recipe F-Droid builds and publishes the app with.
+/fdroid-metadata.yml @JN0V
+
+# The packages that workline's developer job and the app install.
+/.npmrc @JN0V
+/npm-shrinkwrap.json @JN0V
+/package.json @JN0V
+/package-lock.json @JN0V

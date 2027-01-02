@@ -1,10 +1,15 @@
 # workline on ReverseSing: what the line does here. Every key:
 # https://github.com/JN0V/workline/blob/v1.0.0-rc.5/docs/config.md
 forge: github
-# How far the roles go alone. The merge keeps its own key, unset here: a
-# person merges every pull request (F-Droid builds from tags, nothing is
-# published from main).
+# How far the roles go alone. The merge keeps its own key, below.
 autonomy: normal
+# Normal: workline's own docs and records merge with no label once their
+# required checks pass; so does a reproduced bug's fix, with no finding
+# open that blocks or is Important. A feature, a task, any other pull
+# request and a file CODEOWNERS lists wait for the maintainer's label
+# workline:accepted. A merge publishes nothing: F-Droid builds from tags,
+# and the APK is built and released by hand.
+merge: {autonomy: normal}
 routing:
   events:
     # An issue's state label wakes its role: refine the product owner,
